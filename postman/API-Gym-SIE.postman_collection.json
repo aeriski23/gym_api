@@ -1,0 +1,226 @@
+{
+  "info": {
+    "name": "API Gym SIE",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5001"
+    },
+    {
+      "key": "token",
+      "value": "sie-gym-token-123"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Create member",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/member",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "member"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"full_name\": \"Eka Putri\",\n  \"email\": \"eka.p@email.com\",\n  \"phone\": \"085699990000\",\n  \"trainer_id\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "1. Read semua member",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/member",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "member"
+          ]
+        }
+      }
+    },
+    {
+      "name": "1. Update member",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/member/6",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "member",
+            "6"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"full_name\": \"Eka Putri\",\n  \"email\": \"eka.p@email.com\",\n  \"phone\": \"081111111111\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "1. Delete member",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/member/6",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "member",
+            "6"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2a. Semua subscription",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/subscription",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "subscription"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2b. Subscription dengan key",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/subscription?key=2",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "subscription"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3a. Semua member + subscription",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/member-subscription",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "member-subscription"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3b. Member + subscription dengan member_id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/member-subscription?member_id=2",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "member-subscription"
+          ],
+          "query": [
+            {
+              "key": "member_id",
+              "value": "2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Keamanan. Tanpa token (harus 401)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/member",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "member"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    }
+  ]
+}
